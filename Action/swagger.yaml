@@ -1,52 +1,99 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Action: 
-      $ref: "https://smart-data-models.github.io/dataModel.SDG/Action/model.yaml#/Action"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.SDG/Action/swagger.yaml
 info:
-  description:  |
-    Each activity that provides real development of a project, having associated budget, planning and execution. With a declared impact in one or some ODS in the form of a % of the budget.
   title: Action
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Action
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SDG/Action/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SDG/Action/examples/example-normalized.jsonld"
+  description: Each activity that provides real development of a project, having associated budget, planning and execution. With a declared impact in one or some ODS in the form of a % of the budget.
+  version: 0.0.1
+externalDocs:
+  description: Action data model
+  url: https://github.com/smart-data-models/dataModel.SDG/tree/master/Action
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getActionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Action
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Action'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SDG/Action/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:0.E.6.AY1.A1
+                    type: Action
+                    refProject: O.E.6.AY1
+                    dateCreated: '2016-08-08T10:18:16Z'
+                    dateModified: '2016-08-08T10:18:16Z'
+                    name: Realizacion de campanias de promocion en medios de comunicacion de la provincia
+                    executionPeriod: 2021S1
+                    compliancePercentage: 0
+                    modifications: SIN MODIFICACION
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.SDG/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SDG/Action/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:0.E.6.AY1.A1
+                    type: Action
+                    refProject:
+                      type: Property
+                      value: O.E.6.AY1
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2016-08-08T10:18:16Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2016-08-08T10:18:16Z'
+                    name:
+                      type: Property
+                      value: Realizacion de campafias de promoci6n en medios de comunicaci6n de la provincia
+                    executionPeriod:
+                      type: Property
+                      value: 2021S1
+                    compliancePercentage:
+                      type: Property
+                      value: 0
+                    modifications:
+                      type: Property
+                      value: SIN MODIFICACION
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.SDG/context.jsonld
+components:
+  schemas:
+    Action:
+      $ref: https://smart-data-models.github.io/dataModel.SDG/Action/model.yaml#/Action

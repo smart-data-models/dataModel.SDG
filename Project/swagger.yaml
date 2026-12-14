@@ -1,52 +1,115 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Project: 
-      $ref: "https://smart-data-models.github.io/dataModel.SDG/Project/model.yaml#/Project"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.SDG/Project/swagger.yaml
 info:
-  description:  |
-    Set of activities that, when executed support the compliance of a strategic goal (Provision of Key Services, Management Evolution, Close contact with Territory, Enterprises Boosting, Focused Investment, Social/Cultural/Sports Promotion, etc.). This goal itself is composed of one or more project,s and address one of the strategic axes (Work model, Economic development, Social development, Environmental Development) that give a high level shape to the Strategic Plan
   title: Project
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Project
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SDG/Project/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.SDG/Project/examples/example-normalized.jsonld"
+  description: Set of activities that, when executed support the compliance of a strategic goal (Provision of Key Services, Management Evolution, Close contact with Territory, Enterprises Boosting, Focused Investment, Social/Cultural/Sports Promotion, etc.). This goal itself is composed of one or more project,s and address one of the strategic axes (Work model, Economic development, Social development, Environmental Development) that give a high level shape to the Strategic Plan
+  version: 0.0.1
+externalDocs:
+  description: Project data model
+  url: https://github.com/smart-data-models/dataModel.SDG/tree/master/Project
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getProjectEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Project
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Project'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SDG/Project/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:0.E.6.AY1
+                    type: Project
+                    plan: EDS
+                    delegations:
+                    - TRANSFORMATION DIGITAL Y TURISMO
+                    delegationsInvolved:
+                    - BIENESTAR SOCIAL
+                    - CONCERTACION Y PARTICIPACION TERRITORIAL
+                    dateCreated: '2016-08-08T10:18:16Z'
+                    dateModified: '2016-08-08T10:18:16Z'
+                    name: O.E.6.AY1 Plan Smart Provincia
+                    description: Realizar un estudio que permita conocer las necesidades de nuevos servicios que a futuro deba prestar la Diputacion de Badajoz, de modo que le permita anticiparte y adaptarse a las nuevas necesidades de todos sus grupos de interes. Analizar cmo mejorar el cumplimiento de los ODS por parte de la Diputacion con nuevas actuaciones y eliminacion de otras obsoletas ejecutadas por rutina y sin evaluar.
+                    axis: B. DESARROLLO ECONOMICO
+                    interestGroups:
+                    - AYUNTAMIENTOS
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.SDG/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.SDG/Project/examples/example-normalized.jsonld'
+                  value:
+                  - id: 0.E.6.AY1
+                    type: Project
+                    plan:
+                      type: Property
+                      value: EDS
+                    delegations:
+                      type: Property
+                      value:
+                      - TRANSFORMATION DIGITAL Y TURISMO
+                    delegationsInvolved:
+                      type: Property
+                      value:
+                      - BIENESTAR SOCIAL
+                      - CONCERTACION Y PARTICIPACION TERRITORIAL
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2016-08-08T10:18:16Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': Date-Time
+                        '@value': '2016-08-08T10:18:16Z'
+                    name:
+                      type: Property
+                      value: O.E.6.AY1 Plan Smart Provincia
+                    description:
+                      type: Property
+                      value: Realizar un estudio que permita conocer las necesidades de nuevos servicios que a futuro deba prestar la DiputaciOn de Badajoz, de modo que le permita anticiparte y adaptarse a las nuevas necesidades de todos sus grupos de interes. Analizar cmo mejorar el cumplimiento de los ODS por parte de la Diputaci6n con nuevas actuaciones y eliminacion de otras obsoletas ejecutadas por rutina y sin evaluar.
+                    axis:
+                      type: Property
+                      value: B. DESARROLLO ECONOMICO
+                    interestGroups:
+                      type: Property
+                      value:
+                      - AYUNTAMIENTOS
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.SDG/context.jsonld
+components:
+  schemas:
+    Project:
+      $ref: https://smart-data-models.github.io/dataModel.SDG/Project/model.yaml#/Project

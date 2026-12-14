@@ -7,7 +7,7 @@ Version: 0.0.1
 Each activity that provides real development of a project, having associated budget, planning and execution. With a declared impact in one or some ODS in the form of a % of the budget.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.SDG/Action/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.SDG/Action/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.SDG/blob/master/Action/doc/spec.md)
 
