@@ -7,7 +7,7 @@ Version: 0.0.1
 Measure of a project's degree of development. Associated to target values to be reached and monitored. Divided in impact indicators and management ones.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.SDG/Indicator/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.SDG/Indicator/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.SDG/blob/master/Indicator/doc/spec.md)
 
